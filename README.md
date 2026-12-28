@@ -249,7 +249,6 @@ pio device monitor
 ### Library Dependencies
 ```ini
 lib_deps =
-    ESP32 BLE Arduino
     Preferences
     WebServer
     DNSServer
