@@ -21,8 +21,7 @@
 
 // NTP configuration
 #define NTP_SERVER "pool.ntp.org"
-#define GMT_OFFSET_SEC 3600      // UTC+1 (Germany)
-#define DAYLIGHT_OFFSET_SEC 3600 // Daylight saving time
+#define TIME_ZONE "PST8PDT,M3.2.0,M11.1.0"
 
 // Reconnect settings
 #define WIFI_RECONNECT_INTERVAL 30000
@@ -316,7 +315,7 @@ public:
         if (ntpInitialized || !auditLog) return;
 
         Serial.println("Syncing NTP time...");
-        configTime(GMT_OFFSET_SEC, DAYLIGHT_OFFSET_SEC, NTP_SERVER);
+        configTzTime(TIME_ZONE, NTP_SERVER);
 
         struct tm timeinfo;
         int retries = 0;
