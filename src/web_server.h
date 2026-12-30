@@ -143,7 +143,7 @@ let body='rssiUnlock='+$('s1').value+'&rssiLock='+$('s2').value+'&timeout='+$('s
 fetch('/api/settings',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body})
 .then(r=>{if(r.ok)msg('Settings saved!');else msg('Error');});
 }
-load();setInterval(load,10000);
+load();setInterval(load,90000);
 </script>
 </body></html>
 )rawliteral";

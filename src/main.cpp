@@ -42,7 +42,7 @@
 // ========================================
 #define MAX_DEVICES 10
 #define EEPROM_SIZE 512
-#define PAIRING_TIMEOUT_MS 30000  // 30 seconds pairing window
+#define PAIRING_TIMEOUT_MS 15000  // 15 seconds pairing window
 
 // Pin definitions
 const int LED_PIN = 2;
