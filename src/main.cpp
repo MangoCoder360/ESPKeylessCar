@@ -48,7 +48,7 @@
 const int LED_PIN = 2;
 const int KEY_POWER_PIN = 23;
 const int LOCK_BUTTON_PIN = 19;
-const int UNLOCK_BUTTON_PIN = 18;
+const int UNLOCK_BUTTON_PIN = 13; // MODIFIED FROM SOURCE
 
 // BLE Service UUIDs for pairing mode - Health/Fitness device
 #define DEVICE_INFO_SERVICE_UUID    "180A"  // Device Information Service
@@ -58,6 +58,7 @@ const int UNLOCK_BUTTON_PIN = 18;
 
 // Keyless system parameters
 const int SCAN_TIME = 3;
+const bool USE_DOUBLE_BUTTON_PRESS = true;  // Use double button press for unlock/lock
 // Default values - actual values loaded from storage.settings
 unsigned long PROXIMITY_TIMEOUT = 10000;
 int RSSI_UNLOCK_THRESHOLD = -90;  // Öffnen bei schwächerem Signal (größere Reichweite)
@@ -328,10 +329,20 @@ void deactivateKeyPower() {
     }
 }
 
+void pressKeyFobButton(int pin) {
+    int pressCount = USE_DOUBLE_BUTTON_PRESS ? 2 : 1;
+    for (int i = 0; i < pressCount; i++) {
+        digitalWrite(pin, HIGH);
+        delay(200);
+        digitalWrite(pin, LOW);
+        if (i + 1 < pressCount) {
+            delay(500);
+        }
+    }
+}
+
 void triggerLock() {
-    digitalWrite(LOCK_BUTTON_PIN, HIGH);
-    delay(100);
-    digitalWrite(LOCK_BUTTON_PIN, LOW);
+    pressKeyFobButton(LOCK_BUTTON_PIN);
     lockTriggered = true;
     lockTriggerTime = millis();
     Serial.println("🔒 Lock triggered");
@@ -343,9 +354,7 @@ void triggerLock() {
 }
 
 void triggerUnlock() {
-    digitalWrite(UNLOCK_BUTTON_PIN, HIGH);
-    delay(100);
-    digitalWrite(UNLOCK_BUTTON_PIN, LOW);
+    pressKeyFobButton(UNLOCK_BUTTON_PIN);
     unlockTriggered = true;
     Serial.println("🔓 Unlock triggered");
 
